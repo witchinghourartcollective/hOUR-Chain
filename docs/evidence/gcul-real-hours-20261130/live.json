@@ -1,0 +1,76 @@
+{
+  "mode": "live",
+  "ledger": "gcul integration-testing",
+  "at": "2026-11-30T04:59:55.903Z",
+  "instructionEventId": "evt-settlement-instruction-76566f5d-e8ca-4b5f-a15e-18bb4af018f0",
+  "registryHead": {
+    "seq": 6,
+    "hash": "9a1d626249fc07c52bf2c50af0beeac1e1b10181656860fdde45cc7c5c8ca4df"
+  },
+  "steps": [
+    {
+      "name": "balance before",
+      "operator": 2147483346
+    },
+    {
+      "name": "verified plan",
+      "legs": [
+        {
+          "settlementId": "hst1_431685b9f3f9ae2c70e8d27eefe743fe22be7313",
+          "payee": "1:USR:DEM:022nXHgAmjMB8mXkdDcqA3HaR9D8EyXD6vAj6urJ7qJ68",
+          "amountMinor": 250,
+          "alreadyOnLedger": false
+        }
+      ]
+    },
+    {
+      "name": "leg 0",
+      "state": "CONFIRMED",
+      "txRef": "191e60db7d8552b6cc4c971cbc5587bc4c2c409b03c3a38968e27af63ced482d",
+      "round": 5810233,
+      "lastError": null
+    },
+    {
+      "name": "balance after",
+      "operator": 2147483096
+    },
+    {
+      "name": "reconcile",
+      "runId": "recon-1796014807973",
+      "receipts": [
+        {
+          "instructionEventId": "evt-settlement-instruction-76566f5d-e8ca-4b5f-a15e-18bb4af018f0",
+          "legIndex": 0,
+          "settlementId": "hst1_431685b9f3f9ae2c70e8d27eefe743fe22be7313",
+          "network": "gcul",
+          "networkTxRef": "191e60db7d8552b6cc4c971cbc5587bc4c2c409b03c3a38968e27af63ced482d",
+          "contractId": "1:CTR:005788bGkaVpczkhPsWCfVfToTxywz15AiZG5fVD1f769",
+          "payee": "1:USR:DEM:022nXHgAmjMB8mXkdDcqA3HaR9D8EyXD6vAj6urJ7qJ68",
+          "amountMinor": 250,
+          "currency": "DEM",
+          "finality": "final",
+          "reconciliationRunId": "recon-1796014807973",
+          "networkRound": 5810233
+        }
+      ],
+      "disputed": [],
+      "findings": [
+        {
+          "settlementId": "hst1_test_0001",
+          "kind": "known-pre-adapter",
+          "detail": "declared pre-adapter receipt; not an orphan"
+        },
+        {
+          "settlementId": "hst1_7807e6322b780852d444266a57a540c2a8cb6719",
+          "kind": "known-pre-adapter",
+          "detail": "declared pre-adapter receipt; not an orphan"
+        },
+        {
+          "settlementId": "hst1_736e9bf16059ef4f5d7aceca25e60d4165f52da5",
+          "kind": "known-pre-adapter",
+          "detail": "declared pre-adapter receipt; not an orphan"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "dry-run",
+  "ledger": "gcul integration-testing",
+  "at": "2026-11-30T04:48:30.398Z",
+  "instructionEventId": "evt-settlement-instruction-76566f5d-e8ca-4b5f-a15e-18bb4af018f0",
+  "registryHead": {
+    "seq": 6,
+    "hash": "9a1d626249fc07c52bf2c50af0beeac1e1b10181656860fdde45cc7c5c8ca4df"
+  },
+  "steps": [
+    {
+      "name": "balance before",
+      "operator": 2147483346
+    },
+    {
+      "name": "verified plan",
+      "legs": [
+        {
+          "settlementId": "hst1_431685b9f3f9ae2c70e8d27eefe743fe22be7313",
+          "payee": "1:USR:DEM:022nXHgAmjMB8mXkdDcqA3HaR9D8EyXD6vAj6urJ7qJ68",
+          "amountMinor": 250,
+          "alreadyOnLedger": false
+        }
+      ]
+    }
+  ]
+}

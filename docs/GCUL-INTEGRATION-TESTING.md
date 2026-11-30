@@ -1,8 +1,8 @@
 # GCUL integration-testing status
 
-Google Cloud Universal Ledger (GCUL) is planned as a **settlement adapter** for hOUR Chain. This document records what has been verified so far. It does not change the requirements in [TIME-CONTRIBUTIONS.md](TIME-CONTRIBUTIONS.md), and it makes no claim of live or real-value settlement.
+Google Cloud Universal Ledger (GCUL) is used as a **settlement adapter** for hOUR Chain. This document records verified integration-testing activity. It does not change the requirements in [TIME-CONTRIBUTIONS.md](TIME-CONTRIBUTIONS.md). Any use of live below means a transaction on the no-value integration-testing network; no real-value settlement is claimed.
 
-## Status (2026-11-23)
+## Status (2026-11-30)
 
 - **Network:** `integration-testing` endpoint, project `hour-blockchain`, region `us-east4`. This network carries **no real value**.
 - **Verified:** CLI setup, account registration, account queries, and one test token transfer between two user accounts.
@@ -18,7 +18,21 @@ Google Cloud Universal Ledger (GCUL) is planned as a **settlement adapter** for 
   - Reconciliation marked both legs `RECONCILED`, emitted two schema-valid receipt payloads, and passed the balance check. It reported one finding, `orphan-receipt` for `hst1_test_0001`: the receipt from the hand-run contract v2 test on 2026-11-23, made outside the adapter. That is correct detection of a pre-adapter test receipt.
   - Replaying with the same leg table: approve was a no-op and both submits were refused locally, with no transaction sent.
   - Replaying with a lost (empty) leg table: the adapter resubmitted both legs. Contract v2 rejected each with `Duplicate settlement_id`, and the adapter matched the existing receipts and confirmed them. Balances stayed at 301 / 2147483346, so no double payment occurred even with the adapter's database gone.
-- **Not verified:** mapping from real contribution and agreement records (the time-contribution workflow does not exist yet), scheduled reconciliation, real-value settlement.
+### Real-hours song pilot (recorded 2026-11-30)
+
+**Classification:** real records, solo, integration-testing, no-value DEM.
+
+- Work work-song1; contribution contrib-song1-prod@1, producer / AI-assisted production; estimated duration 2 hours in America/New_York. No start/end timestamps were recorded.
+- The contributor reported writing the lyrics and supplying the beat prompt; Google Flow generated audio. The prompt and audio remain in Flow/on the contributor's iPhone and are not included in this repository. No media evidence reference is attached to the claim.
+- Claim event evt-contribution-claimed-6a2ab273-4600-4c0a-a520-e72643b3b615 was approved by witchinghour-label in evt-contribution-reviewed-0aae9ce1-604e-4a75-b96c-59c95e69ed89. The same person controls the producer, label, and operator profiles, so approvals are self-approval rather than independent review.
+- Agreement agree-song1-prod@1 records a proposed fixed fee of 250 DEM and was approved by both profiles. The terms specify that this pilot payment does not grant or transfer music rights.
+- Obligation event evt-obligation-calculated-61fc5e8d-1a32-48c5-849f-54482214bfbe calculated 250 DEM. Operator log anchor: sequence 6, hash 9a1d626249fc07c52bf2c50af0beeac1e1b10181656860fdde45cc7c5c8ca4df.
+- Settlement instruction evt-settlement-instruction-76566f5d-e8ca-4b5f-a15e-18bb4af018f0 paid 250 DEM to hour_chain_user2. Settlement ID hst1_431685b9f3f9ae2c70e8d27eefe743fe22be7313; transaction 191e60db7d8552b6cc4c971cbc5587bc4c2c409b03c3a38968e27af63ced482d, round 5810233, finality final. The operator balance changed from 2147483346 to 2147483096.
+- A subsequent dry-run replay reported alreadyOnLedger: true; it submitted nothing.
+
+Evidence: [signed instruction](evidence/gcul-real-hours-20261130/instruction.json), [agreement terms](evidence/gcul-real-hours-20261130/terms.md), [operator anchor](evidence/gcul-real-hours-20261130/operator-anchor.json), [dry run](evidence/gcul-real-hours-20261130/dry-run.json), and [live receipt](evidence/gcul-real-hours-20261130/live.json).
+
+- **Remaining gaps:** independent approval/dispute between different participants, source media/prompt evidence, scheduled reconciliation, and real-value settlement.
 - **Not available yet:** `user-testing` and mainnet need Google approval. Real-value tokens need a Currency Operator.
 
 ## Accounts
