@@ -8,7 +8,7 @@ This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule m
 
 | Workstream | Planning requirement | Current evidence | Gap / next evidence | Status |
 |---|---|---|---|---|
-| Issuer and regulatory classification | Identify issuer of record and determine applicable federal/state approval and licensing path | Owner identifies Witching Hour Music as the legal business name and states a goal of direct GCUL Currency Operator operation; exact registered entity records are not in this repository | Corporate records, counsel classification memo, regulator pathway decision, application/approval or partner contract | Partial: owner input only |
+| Issuer and regulatory classification | Identify issuer of record and determine applicable federal/state approval and licensing path | Entity verified in GA public registry: Witching Hour Music, LLC (control 16037733, Active/Compliance, formed 2016). Owner goal is direct GCUL Currency Operator operation | Operating agreement / member records, certificate of existence, counsel classification memo, regulator pathway decision, application/approval or partner contract | Partial: owner input only |
 | Business governance | Establish accountable management, governing-body oversight, and approval authority | No issuer governance structure recorded | Entity/ownership documents, board or equivalent approvals, delegated authority and minutes | Not started |
 | AML/CFT risk assessment | Assess risks across products, customers, distribution, geography, and activity; refresh on material change | No issuer-specific risk assessment located | Approved risk assessment, methodology, risk appetite, periodic and event-driven review evidence | Not started |
 | Written AML/CFT policies and controls | Maintain risk-based procedures and internal controls | No issuer AML/CFT program located | Counsel/compliance-reviewed program, control owners, operating evidence, governing approval | Not started |
@@ -37,7 +37,7 @@ This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule m
 
 ## Immediate work queue
 
-1. Confirm legal entity name, jurisdiction, status, ownership, and who can approve regulated financial activity using corporate records.
+1. ~~Confirm legal entity name, jurisdiction, status~~ (done 2026-12-02 via GA SOS registry). Still confirm ownership and who can approve regulated financial activity using the operating agreement.
 2. Commission U.S. stablecoin/payments counsel to classify the actual product and compare direct issuer versus regulated partner versus test-only routes.
 3. Write product terms as an internal decision memo: dollar claim, redemption rights, holders, transferability, distribution geographies, fees, and creator use case.
 4. Ask GCUL/Google to confirm the Platform Operator-controlled account workflow, whether a Currency Operator may manage USD on the intended network, signer registration, and controls for freeze/block/reject.

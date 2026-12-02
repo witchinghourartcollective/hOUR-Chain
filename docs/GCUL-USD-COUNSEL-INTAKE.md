@@ -5,7 +5,7 @@
 
 ## Client-provided starting facts
 
-- Business name provided by owner: **Witching Hour Music**.
+- Legal entity (GA SOS registry, verified 2026-12-02): **Witching Hour Music, LLC**, Georgia LLC, control no. 16037733, formed 2016-04-06, Active/Compliance. Members/managers are not on the public record; operating agreement to be provided to counsel.
 - Owner’s objective: pursue a Currency Operator account controlled by Witching Hour Music on GCUL and evaluate a real-value USD currency for creator-related settlement.
 - Product group: hOUR Chain is a pre-alpha creator protocol. GCUL is a separate Google-operated ledger/network.
 - GCUL status: a dedicated asymmetric Cloud KMS test-planning key exists in project `hour-blockchain`; no GCUL Platform Operator account or Witching Hour Music Currency Operator account has been identified.

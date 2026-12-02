@@ -7,7 +7,8 @@ This workbook converts the business, compliance, and technical planning into evi
 
 ## Current owner-provided direction
 
-- Business name: **Witching Hour Music** (provided by owner; exact registered form and jurisdiction still need primary-record verification).
+- Legal entity (verified against Georgia SOS eCorp public registry, 2026-12-02): **Witching Hour Music, LLC** — Georgia domestic LLC, control no. 16037733, formed 2016-04-06 (originally filed as Witching Hour Studios LLC; name changed 2016-04-22), status Active/Compliance, 2026 annual registration filed 2026-03-16. Public record lists no members/managers.
+- Related entity: **Witching Hour Art Collective LLC** (GA control no. 19010457) was administratively dissolved 2025-09-19. The GitHub org `witchinghourartcollective` carries that name; it must not be presented as the issuer, contracting party, or IP owner.
 - Business objective: pursue a Witching Hour Music controlled GCUL Currency Operator and evaluate a real-value USD creator-settlement instrument.
 - Current limitation: a GCUL Currency Operator must be created by the Platform Operator. The currently identified signer is a user account, and no Platform Operator signing profile is known.
 - No public USD offer, dollar-backing/redemption claim, production USD transaction, reserve arrangement, or issuer approval is evidenced.
@@ -16,8 +17,8 @@ This workbook converts the business, compliance, and technical planning into evi
 
 | Evidence | Owner | Status | Evidence location / decision |
 |---|---|---|---|
-| Exact legal name, suffix, entity type, jurisdiction, formation date and good-standing status | Witching Hour Music owner / corporate counsel | Open | Obtain from official formation and registry records; do not place tax IDs or personal addresses in Git. |
-| Ownership, beneficial ownership, governing person(s), and control | Owner / corporate counsel | Open | Use current signed corporate records and applicable filing criteria. |
+| Exact legal name, suffix, entity type, jurisdiction, formation date and good-standing status | Witching Hour Music owner / corporate counsel | Registry-verified; certificate pending | Public registry confirms name, GA LLC, control 16037733, formed 2016-04-06, Active/Compliance. Still order a GA Certificate of Existence for counsel/bank packages. |
+| Ownership, beneficial ownership, governing person(s), and control | Owner / corporate counsel | Open — priority | Registry lists no members/managers and the registered agent is not the person driving this project. Need the operating agreement (member-managed vs. manager-managed, members, percentages) to show who may bind the LLC. |
 | Approved business purpose and decision authority for a regulated payment product | Governing body / counsel | Open | Written resolution or equivalent, after the correct entity is verified. |
 | Intended product, users, geographies, transfer model, and creator settlement flow | Owner / product lead | Draft objective only | Direct Currency Operator is the owner’s goal; define product terms without making redemption promises. |
 | Product classification and federal/state path | Payments/stablecoin counsel | Open | Use `GCUL-USD-COUNSEL-INTAKE.md` to scope written advice. |
