@@ -103,6 +103,9 @@ npm run check:conformance  # SPEC.md and the envelope schema agree
 
 - [Notion strategy and 12-month plan](https://app.notion.com/p/3d146bde34d981ae9b91ca850b6efcb9)
 - [Proposed architecture in FigJam](https://www.figma.com/board/VMjj9CL9QY5rIaiFyKNggg?architecture=true)
+- [GCUL USD issuer business plan draft](docs/GCUL-USD-ISSUER-BUSINESS-PLAN.md)
+- [GCUL USD technical design and readiness](docs/GCUL-USD-TECHNICAL-READINESS.md)
+- [GENIUS Act / PPSI control readiness matrix](docs/GENIUS-PPSI-READINESS-MATRIX.md)
 
 ## License
 
