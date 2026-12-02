@@ -106,6 +106,8 @@ npm run check:conformance  # SPEC.md and the envelope schema agree
 - [GCUL USD issuer business plan draft](docs/GCUL-USD-ISSUER-BUSINESS-PLAN.md)
 - [GCUL USD technical design and readiness](docs/GCUL-USD-TECHNICAL-READINESS.md)
 - [GENIUS Act / PPSI control readiness matrix](docs/GENIUS-PPSI-READINESS-MATRIX.md)
+- [GCUL USD readiness gate workbook](docs/GCUL-USD-GATE-WORKBOOK.md)
+- [Witching Hour Music counsel intake brief](docs/GCUL-USD-COUNSEL-INTAKE.md)
 
 ## License
 

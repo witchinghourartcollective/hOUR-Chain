@@ -10,6 +10,7 @@
 - `hour-chain-usd-operator` is a test-planning key. Its public key is not copied into this repository. The key is not evidence of a GCUL account, role, or production signer.
 - The existing owner key was matched in a prior read-only ledger query to a GCUL `1:USR:DEM` user account. That account is not the Platform Operator and cannot create a Currency Operator.
 - No Platform Operator account ID or registered Platform Operator signing profile has been identified. No Currency Operator creation transaction has been submitted.
+- The owner’s stated goal is to pursue a Witching Hour Music controlled Currency Operator. This does not change the ledger authorization requirement: a Platform Operator must create it.
 - Prior read-only queries found an Account Manager for DEM integration testing and a user account with payer, receiver, contract creator, and contract participant roles. Re-query current ledger state before making operational decisions.
 - The current 250 DEM pilot is a test-currency flow. It is not a real-value USD flow and must not be wired to a production issuer service.
 
@@ -88,6 +89,18 @@ This is a conceptual separation of responsibilities, not a claim that any boxes 
 3. **Sandbox gate:** implement an isolated mock issuer adapter first; test approvals, idempotency, reconciliation, and audit behavior without real value.
 4. **Authorized ledger test:** only after GCUL grants correct permissions, connect the test adapter and demonstrate issuance/redemption lifecycle and controls on the approved test network.
 5. **Independent readiness gate:** complete external security and compliance testing, operational drills, and documented approvals before any production key or real-value transaction.
+
+## Gate C status as of 2026-12-02
+
+| Item | Status | Evidence / next action |
+|---|---|---|
+| Google Cloud project access | Verified for read-only Cloud KMS inspection | Project `hour-blockchain` is selected in the local gcloud configuration. Cloud project IAM does not imply GCUL ledger authority. |
+| Dedicated test-planning key | Present | `hour-chain-usd-operator` exists in the `hour-chain-gcul` global key ring. No public or private key bytes are stored here. |
+| Existing signer role | Read-only query previously matched it to a `1:USR:DEM` user account | Re-query before any transaction; user role is not Platform Operator role. |
+| Platform Operator authority | Missing | Ask Google/GCUL to identify the Platform Operator and provide the authorized account/signing workflow. Do not submit `CreateCurrencyOperator` from the user account. |
+| Currency Operator account | Not created | Requires the authorized Platform Operator transaction and GCUL confirmation of network/currency support. |
+| Issuer service and controls | Design only | No issuer orchestration API, policy engine, screening, freeze/block workflow, reserve reconciliation, or production integration is evidenced. |
+| Production readiness | Not ready | Do not create/use production keys or process real-value USD until legal, GCUL, banking, compliance, and security gates pass. |
 
 ## Out of scope until approved
 

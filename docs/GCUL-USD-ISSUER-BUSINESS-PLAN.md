@@ -2,13 +2,13 @@
 
 **Status:** internal planning draft; not a regulator submission, offer, or legal opinion
 **Last reviewed:** 2026-12-02
-**Decision status:** no issuer entity, regulatory pathway, or launch has been approved
+**Decision status:** the owner identifies Witching Hour Music as the legal business name and has stated a goal of pursuing its own GCUL Currency Operator and a real-value USD currency. Exact entity records, regulatory pathway, and launch are not verified or approved.
 
 ## Purpose
 
 Prepare Witching Hour Music and hOUR Chain to evaluate a possible USD-denominated settlement instrument on Google Cloud Universal Ledger (GCUL). The working use case is creator-related settlement, such as paying music contributors, if the business, legal, banking, and ledger arrangements support it.
 
-This document does not say that Witching Hour Music or hOUR Chain is a permitted payment stablecoin issuer, a Currency Operator, a bank, a money transmitter, or an approved financial institution. A GCUL ledger account is a technical ledger role and does not grant regulatory authority.
+The owner has identified **Witching Hour Music** as the legal business name. The exact registered legal name and suffix, entity type, jurisdiction, formation status, ownership, and governing records have not been verified in this repository. This document does not say that Witching Hour Music or hOUR Chain is a permitted payment stablecoin issuer, a Currency Operator, a bank, a money transmitter, or an approved financial institution. A GCUL ledger account is a technical ledger role and does not grant regulatory authority.
 
 ## Current project position
 
@@ -23,8 +23,8 @@ This document does not say that Witching Hour Music or hOUR Chain is a permitted
 
 These are decision gates. Do not silently fill them in as facts.
 
-1. **Legal issuer:** identify the exact legal entity, jurisdiction, formation status, ownership, governing body, and authorized decision-makers. “Witching Hour Music” is a brand/product name here unless the company records establish otherwise.
-2. **Regulatory route:** obtain qualified U.S. payments/stablecoin counsel’s written classification of the proposed instrument and activities. Compare at least:
+1. **Legal issuer:** use the owner-provided business name Witching Hour Music, then verify the exact registered legal entity name and suffix, jurisdiction, formation status, ownership, governing body, and authorized decision-makers from corporate records.
+2. **Regulatory route:** the owner’s stated goal is direct issuance through a Witching Hour Music controlled GCUL Currency Operator, subject to written advice from qualified U.S. payments/stablecoin counsel and acceptance by GCUL. Counsel should classify the proposed instrument and activities and compare at least:
    - pursuing approval as an issuer under the applicable federal or state framework;
    - partnering with an already authorized issuer for issuance and redemption; and
    - keeping the instrument as non-redeemable test currency with no dollar claim or public distribution.
@@ -51,10 +51,11 @@ If a qualified partner issues the instrument, the partnership agreement must cle
 
 ### Gate A — concept and classification
 
-- [ ] Identify the legal entity and beneficial owners from authoritative corporate records.
+- [x] Record owner-provided business name: Witching Hour Music.
+- [ ] Verify the exact registered legal name/entity type, jurisdiction, good standing, ownership, and beneficial owners from authoritative corporate records. Do not put EINs, home addresses, identity records, or other sensitive material in this repository.
 - [ ] Approve a product description, intended users, use cases, jurisdictions, and transfer model.
 - [ ] Obtain a written counsel memo on product classification, issuer obligations, licensing/application path, and launch restrictions.
-- [ ] Choose direct issuance, regulated partner, or test-only path; record approver and date.
+- [ ] Record whether the direct-issuer goal is legally and commercially feasible; compare a regulated issuer partner and a test-only path before committing to issuance.
 
 ### Gate B — issuer readiness
 
