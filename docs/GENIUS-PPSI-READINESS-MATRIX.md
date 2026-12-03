@@ -3,6 +3,7 @@
 **Status:** gap assessment for planning; not a compliance program or legal determination
 **Last reviewed:** 2026-12-02
 **Scope:** possible U.S. dollar-denominated payment/settlement instrument using GCUL
+**Current route (2026-12-02):** Witching Hour Music, LLC is **not** pursuing payment stablecoin issuance. Creator settlement will use an existing regulated issuer's stablecoin. Issuer-only rows below are retained for reference.
 
 This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule materials into workstreams. The FinCEN/OFAC fact sheet describes a proposed rule. A lawyer must determine which duties apply to the actual legal issuer, product, activities, and jurisdictions, and update this matrix as final rules and agency guidance change.
 
