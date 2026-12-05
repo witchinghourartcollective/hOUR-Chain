@@ -9,7 +9,7 @@ This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule m
 
 | Workstream | Planning requirement | Current evidence | Gap / next evidence | Status |
 |---|---|---|---|---|
-| Issuer and regulatory classification | Identify issuer of record and determine applicable federal/state approval and licensing path | Entity verified in GA public registry: Witching Hour Music, LLC (control 16037733, Active/Compliance, formed 2016). Route: partner issuer (USDC on Base); direct GCUL Currency Operator operation is no longer pursued | Operating agreement / member records, certificate of existence, counsel classification memo, regulator pathway decision, application/approval or partner contract | Partial: owner input only |
+| Issuer and regulatory classification | Identify issuer of record and determine applicable federal/state approval and licensing path | Entity verified in GA public registry: Witching Hour Music, LLC (control 16037733, Active/Compliance, formed 2016). Current route: partner issuer (USDC on Base); GCUL Currency Operator work is a separate future goal | Operating agreement / member records, certificate of existence, counsel classification memo, regulator pathway decision, application/approval or partner contract | Partial: owner input only |
 | Business governance | Establish accountable management, governing-body oversight, and approval authority | No issuer governance structure recorded | Entity/ownership documents, board or equivalent approvals, delegated authority and minutes | Not started |
 | AML/CFT risk assessment | Assess risks across products, customers, distribution, geography, and activity; refresh on material change | No issuer-specific risk assessment located | Approved risk assessment, methodology, risk appetite, periodic and event-driven review evidence | Not started |
 | Written AML/CFT policies and controls | Maintain risk-based procedures and internal controls | No issuer AML/CFT program located | Counsel/compliance-reviewed program, control owners, operating evidence, governing approval | Not started |
@@ -32,17 +32,19 @@ This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule m
 ## Current readiness summary
 
 - **Business:** entity verified (Witching Hour Music, LLC, GA) and route decided: no WHM issuance; creator payouts in a third-party regulated stablecoin (USDC on Base) from company funds. Open: operating-agreement evidence, money-transmission analysis for any pass-through flow, payout sanctions screening and tax reporting.
-- **Ledger:** non-production KMS key groundwork exists. The known current ledger signer maps to a user account. The required Platform Operator authority and Currency Operator account are not established.
+- **Ledger:** non-production KMS key groundwork exists. The known current GCUL ledger signer maps to a user account. Platform Operator authority and a Currency Operator account are not established; they are not prerequisites for the current USDC-on-Base payout route.
 - **Compliance:** no issuer-level AML/CFT or sanctions program, officer, training, independent test, SAR workflow, or production screening/blocking system is evidenced.
 - **Conclusion:** issuer-only rows above do not apply under the current route. This repository does not support a claim of issuer readiness, regulatory approval, production USD capability, or permission to issue/market a payment stablecoin.
 
 ## Immediate work queue
 
 1. ~~Confirm legal entity name, jurisdiction, status~~ (done 2026-12-02 via GA SOS registry). Still confirm ownership and who can approve regulated financial activity using the operating agreement.
-2. Commission U.S. stablecoin/payments counsel to classify the actual product and compare direct issuer versus regulated partner versus test-only routes.
+2. Commission U.S. stablecoin/payments counsel to assess the USDC-on-Base payout flow, including any pass-through money-transmission obligations, sanctions screening, and tax reporting.
 3. Write product terms as an internal decision memo: dollar claim, redemption rights, holders, transferability, distribution geographies, fees, and creator use case.
-4. Ask GCUL/Google to confirm the Platform Operator-controlled account workflow, whether a Currency Operator may manage USD on the intended network, signer registration, and controls for freeze/block/reject.
-5. Only after the first four items, draft tailored reserve, compliance, customer, and regulator materials. Assign actual owners; do not fill owner names or completion dates speculatively.
+4. Define and test the USDC-on-Base payout workflow, including custody, signing, screening, and reconciliation responsibilities.
+5. Develop payout compliance and customer materials based on counsel's assessment and the chosen workflow. Assign actual owners; do not fill owner names or completion dates speculatively.
+
+Future GCUL work, separate from the current payout route: ask GCUL/Google to confirm the Platform Operator-controlled account workflow, Currency Operator requirements, signer registration, and controls for freeze/block/reject.
 
 ## Sources
 
