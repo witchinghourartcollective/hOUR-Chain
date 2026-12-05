@@ -9,7 +9,7 @@ This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule m
 
 | Workstream | Planning requirement | Current evidence | Gap / next evidence | Status |
 |---|---|---|---|---|
-| Issuer and regulatory classification | Identify issuer of record and determine applicable federal/state approval and licensing path | Entity verified in GA public registry: Witching Hour Music, LLC (control 16037733, Active/Compliance, formed 2016). Owner goal is direct GCUL Currency Operator operation | Operating agreement / member records, certificate of existence, counsel classification memo, regulator pathway decision, application/approval or partner contract | Partial: owner input only |
+| Issuer and regulatory classification | Identify issuer of record and determine applicable federal/state approval and licensing path | Entity verified in GA public registry: Witching Hour Music, LLC (control 16037733, Active/Compliance, formed 2016). Route: partner issuer (USDC on Base); direct GCUL Currency Operator operation is no longer pursued | Operating agreement / member records, certificate of existence, counsel classification memo, regulator pathway decision, application/approval or partner contract | Partial: owner input only |
 | Business governance | Establish accountable management, governing-body oversight, and approval authority | No issuer governance structure recorded | Entity/ownership documents, board or equivalent approvals, delegated authority and minutes | Not started |
 | AML/CFT risk assessment | Assess risks across products, customers, distribution, geography, and activity; refresh on material change | No issuer-specific risk assessment located | Approved risk assessment, methodology, risk appetite, periodic and event-driven review evidence | Not started |
 | Written AML/CFT policies and controls | Maintain risk-based procedures and internal controls | No issuer AML/CFT program located | Counsel/compliance-reviewed program, control owners, operating evidence, governing approval | Not started |
@@ -31,10 +31,10 @@ This matrix translates the FinCEN/OFAC PPSI fact sheet and OCC GENIUS Act rule m
 
 ## Current readiness summary
 
-- **Business:** concept only. Legal issuer, governing entity, ownership, regulatory route, product promise, customer scope, reserves, bank/custodian, and redemption terms are undecided or unevidenced.
+- **Business:** entity verified (Witching Hour Music, LLC, GA) and route decided: no WHM issuance; creator payouts in a third-party regulated stablecoin (USDC on Base) from company funds. Open: operating-agreement evidence, money-transmission analysis for any pass-through flow, payout sanctions screening and tax reporting.
 - **Ledger:** non-production KMS key groundwork exists. The known current ledger signer maps to a user account. The required Platform Operator authority and Currency Operator account are not established.
 - **Compliance:** no issuer-level AML/CFT or sanctions program, officer, training, independent test, SAR workflow, or production screening/blocking system is evidenced.
-- **Conclusion:** planning can continue, but this repository does not support a claim of issuer readiness, regulatory approval, production USD capability, or permission to issue/market a payment stablecoin.
+- **Conclusion:** issuer-only rows above do not apply under the current route. This repository does not support a claim of issuer readiness, regulatory approval, production USD capability, or permission to issue/market a payment stablecoin.
 
 ## Immediate work queue
 
