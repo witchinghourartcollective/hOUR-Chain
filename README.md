@@ -1,95 +1,104 @@
-# hOUR Chain (HBC)
+# hOUR Chain
 
-hOUR Chain is the creator rights, provenance, access, and settlement protocol for the Witching Hour ecosystem.
+hOUR Chain is a creator-rights, provenance, approvals, and settlement protocol for music and creative work. It is built by Witching Hour Music (Fletcher Vaughn). The source is public; the license remains proprietary until an explicit licensing decision is recorded. The protocol records who made a work, what evidence supports that claim, how rights and splits change, which actions were authorized, and how a settlement can be verified. An approved hour of creative work is a contribution record; its monetary value depends on the participants' agreement, and this repository defines no token conversion rate.
 
-
-## hOURs and real creative time
-
-**Spending hOURS like currency: make the real hours behind creative work visible, attributable, and compensable.**
-
-The hOUR Chain (HBC) product model connects hOURs to actual hours spent producing, engineering, rehearsing, performing, designing, and doing other creative work. Participants should be able to document their time, attach supporting evidence, mutually approve contributions, and connect approved records to agreed fees, rights splits, or revenue-sharing terms.
-
-An approved hour is a contribution record. Its monetary value and any associated rights depend on the participants' agreement. The time record, rights agreement, payment obligation, and settlement receipt must remain distinct and traceable. This concept does not establish a token conversion rate or change the current token model.
-
-This is a product and implementation requirement; the complete time-recording and approval workflow is not claimed as implemented. See [Real-hours contribution model](https://github.com/witchinghourartcollective/hOUR-Chain/blob/main/docs/TIME-CONTRIBUTIONS.md) for the workflow, integration boundaries, and future GCUL adapter requirements.
+This repository holds the protocol specification, JSON schemas, a post-quantum signing profile, a real-hours contribution workflow, a GCUL settlement adapter, SocialFi draft validation, a Cosmos EVM node scaffold, and paste-ready pages for [mirrorizm.com](https://mirrorizm.com). Related consent and archive work lives in sibling repositories listed below.
 
 ## Status
 
-Pre-alpha protocol definition. Chain direction (see [ADR-0005](docs/ADR-0005-cosmos-evm-l1.md), which supersedes [ADR-0004](docs/ADR-0004-solana-consent-base-payments.md)):
+**Pre-alpha.** There is no public testnet, no mainnet, no token sale, and no independent security audit. Nothing in this repository authorizes live-value settlement.
 
-- **hOUR Chain L1:** a Cosmos SDK chain with EVM compatibility ([`cosmos/evm`](https://github.com/cosmos/evm) v0.7.0) and IBC, chosen on Chainlink's recommendation. **Devnet scaffold only** in [`chain/`](chain/); not audited, no public testnet or mainnet.
-- **Filecoin:** durable evidence/archive layer in [`hour-chain-filecoin`](https://github.com/witchinghourartcollective/hour-chain-filecoin).
-- **Bitcoin Lightning:** payment adapter. **Planned.**
-- **GCUL (Google Cloud Universal Ledger):** settlement adapter. Accounts and a test transfer are verified on the no-value `integration-testing` network; the adapter is **not implemented**. See [GCUL-INTEGRATION-TESTING.md](docs/GCUL-INTEGRATION-TESTING.md).
-- **Open decisions:** token model and validator model (ADR-0005). Chainlink CCIP does not support Cosmos/IBC chains, so the CCIP route (onboard HBC as an EVM chain, or go through Base) is also open.
+What works today, as exercised by the tests in this repository:
 
-[ADR-0008](docs/ADR-0008-solana-filecoin-ibc.md) restores Solana consent/attestations as an active major workstream alongside the Cosmos EVM L1, Filecoin evidence, and existing Base integrations. This lifts the development pause; it does not claim these components are deployed or IBC-connected. See the [live-readiness checklist](docs/LIVE-READINESS.md).
+- **Protocol docs and schemas.** [`SPEC.md`](SPEC.md), [`TRUST-MODEL.md`](TRUST-MODEL.md), [`THREAT-MODEL.md`](THREAT-MODEL.md), the event-envelope schema, payload schemas, and a conformance check that `SPEC.md` and the envelope schema still agree.
+- **Post-quantum signing profile** ([`packages/pqc-profile/`](packages/pqc-profile/)). Canonical signing bytes; ML-DSA-65 and SLH-DSA-SHA2-128s sign/verify; fail-closed suite, version, and key-type checks; signed evidence chains with linked renewals and externally pinned heads. See [PQC evidence rollout](docs/PQC-EVIDENCE-ROLLOUT.md).
+- **Real-hours contributions** ([`packages/time-contributions/`](packages/time-contributions/)). Claim, review, agreement, obligation, AI disclosure, durable SQLite storage, and the `hour-time` CLI. Tested offline, including an end-to-end path through the GCUL adapter on a fake ledger. An application UI and a pilot with independent collaborators are not built. See [TIME-CONTRIBUTIONS.md](docs/TIME-CONTRIBUTIONS.md).
+- **GCUL settlement adapter** ([`packages/gcul-adapter/`](packages/gcul-adapter/), [`contracts/gcul/`](contracts/gcul/)). Pays approved settlement instructions through contract v2, at most once per leg, and reconciles results. Tested offline against `FakeLedger`. A simulated-record pilot ran on Google Cloud Universal Ledger `integration-testing` (no real value) on 2026-11-24; evidence is in [`docs/evidence/gcul-pilot-20261124/`](docs/evidence/gcul-pilot-20261124/). Real-value settlement is not implemented. See [ADR-0009](docs/ADR-0009-gcul-settlement-adapter.md) and [GCUL-INTEGRATION-TESTING.md](docs/GCUL-INTEGRATION-TESTING.md).
+- **SocialFi draft boundary** ([`packages/socialfi/`](packages/socialfi/)). Validates unsigned off-chain SocialFi drafts. A draft is not consent, on-chain state, a reward, or a settlement receipt. See [SOCIALFI.md](docs/SOCIALFI.md).
+- **Cosmos EVM node scaffold** ([`chain/`](chain/)). Single-node `hourd` devnet based on `cosmos/evm` v0.7.0. Not audited. Known development mnemonics; do not expose it to the Internet.
 
-**Security direction:** hOUR Chain is post-quantum-native by design. Disclosure: the current Cosmos/CometBFT validator keys (Ed25519) and EVM account keys (secp256k1) are not post-quantum, so no end-to-end post-quantum claim is made (ADR-0005). Post-quantum authorization, algorithm agility, and protocol-level key rotation are genesis requirements, including for users, validators, governance, treasury, recovery, bridges, proofs, and upgrades. See [ADR-0002](docs/ADR-0002-post-quantum-native-cryptography.md).
+Chain direction ([ADR-0005](docs/ADR-0005-cosmos-evm-l1.md), amended by [ADR-0008](docs/ADR-0008-solana-filecoin-ibc.md)):
 
-## Existing ecosystem
+- **hOUR Chain L1:** Cosmos SDK with EVM compatibility and IBC. Devnet scaffold only.
+- **Solana:** consent and attestations, in [`hour-chain-solana`](https://github.com/witchinghourartcollective/hour-chain-solana) (pre-alpha; not deployed from this repository).
+- **Filecoin:** durable evidence/archive, in [`hour-chain-filecoin`](https://github.com/witchinghourartcollective/hour-chain-filecoin).
+- **Base:** existing hOUR token and external settlement/bridge integrations, retained by ADR-0008.
+- **Bitcoin Lightning:** payment adapter. Planned.
+- **GCUL:** external settlement adapter, as above.
+- **Open decisions:** token model and validator model (ADR-0005). Chainlink CCIP does not support Cosmos/IBC chains.
 
-- **Phigit OS:** local-first evidence, identity, verification, chain reads, and auditable reporting.
-- **Witching Hour App:** primary web product and creator-facing protocol client.
-- **Witching-hOUR-Live-App:** live production and performance-event client.
-- **WHM onchain agent:** automated wallet, trading, payment, and x402 execution workflows.
-- **hOUR Chain:** shared protocol, schemas, contracts, indexer, SDK, and verified read model.
+**Security direction:** post-quantum-native by design ([ADR-0002](docs/ADR-0002-post-quantum-native-cryptography.md)). The current Cosmos/CometBFT validator keys (Ed25519) and EVM account keys (secp256k1) are not post-quantum, so this repository makes no end-to-end post-quantum claim.
 
-## Initial protocol primitives
+## What is in this repository
 
-1. Wallet-rotatable creator identity and attestations.
-2. Work, recording, release, and performance registry.
-3. Versioned contributor and rights-split graph.
-4. Signed append-only provenance events.
-5. Deterministic settlement instructions and receipts.
-6. Access credentials and memberships.
-7. Scoped agent permissions, budgets, simulations, and approvals.
-8. Live-session and performance events.
+| Path | Role |
+| --- | --- |
+| [`SPEC.md`](SPEC.md), [`TRUST-MODEL.md`](TRUST-MODEL.md), [`THREAT-MODEL.md`](THREAT-MODEL.md) | Protocol specification and security model |
+| [`specs/`](specs/) | Event envelope, signature-suite registry, payload schemas, fixtures, conformance check |
+| [`packages/pqc-profile/`](packages/pqc-profile/) | PQC signing and evidence-chain reference |
+| [`packages/time-contributions/`](packages/time-contributions/) | Real-hours workflow, durable store, `hour-time` CLI |
+| [`packages/gcul-adapter/`](packages/gcul-adapter/) | GCUL settlement adapter and settle/pilot scripts |
+| [`packages/socialfi/`](packages/socialfi/) | SocialFi draft validator |
+| [`contracts/gcul/`](contracts/gcul/) | GCUL receipt (v1) and atomic settlement (v2) contracts |
+| [`chain/`](chain/) | Cosmos EVM node scaffold and single-node devnet |
+| [`docs/`](docs/) | ADRs, pilots, funding notes, GCUL evidence |
+| [`site/`](site/) | mirrorizm.com landing page and Shopify section |
+| [`scripts/`](scripts/) | Read-only runtime checks and GCUL Cloud Shell setup |
 
-## Repository map
+Related repositories:
 
-What exists today:
+- [`hour-chain-solana`](https://github.com/witchinghourartcollective/hour-chain-solana) — Solana consent kit (pre-alpha)
+- [`hour-chain-filecoin`](https://github.com/witchinghourartcollective/hour-chain-filecoin) — Filecoin evidence and archive
 
-- `SPEC.md`, `TRUST-MODEL.md`, `THREAT-MODEL.md` — protocol specification and security model.
-- `specs/` — canonical event-envelope schema, signature-suite registry, conformance check, and the first-release fixture template.
-- `packages/pqc-profile/` — reference implementation of the PQC signing profile: canonical signing bytes, ML-DSA-65 and SLH-DSA-SHA2-128s sign/verify, fail-closed suite/version/key-type checks, and signed evidence chains with linked renewals and externally pinned heads. See [PQC evidence rollout](docs/PQC-EVIDENCE-ROLLOUT.md) for APIs, trust boundaries and downstream gates.
-- `chain/` — Cosmos EVM node scaffold (`hourd`) and single-node devnet.
-- `docs/` — architecture decisions, signature canonicalization, first-release pilot, funding, and cloud-cost baseline.
-- `site/` — the mirrorizm.com landing page and its Shopify section.
+Still planned, not started here: TypeScript SDK, Phigit Python adapter, indexer and verified read model, protocol explorer, and Phigit / Witching Hour App / Live App / agent / Lightning adapters.
 
-Related repositories: [`hour-chain-solana`](https://github.com/witchinghourartcollective/hour-chain-solana) (active consent workstream per ADR-0008; pre-alpha); Filecoin evidence in [`hour-chain-filecoin`](https://github.com/witchinghourartcollective/hour-chain-filecoin).
+## Install, build, and test
 
-Planned, not yet started: TypeScript SDK and Phigit Python adapter, indexer and verified read model, protocol explorer, and Phigit / Witching Hour App / Live App / agent / Lightning adapters.
-
-## Quick start
-
-Requires Node.js 24.7 or later (native ML-DSA and SLH-DSA in `node:crypto`) and Python 3.
+Protocol packages need Node.js 24.7 or later (native ML-DSA and SLH-DSA in `node:crypto`) and Python 3. The node scaffold needs Go 1.26.0 or later (see [`chain/go.mod`](chain/go.mod)) and `jq` for the devnet script.
 
 ```sh
 npm ci
-npm test                 # PQC signing-profile tests
-npm run check:conformance  # SPEC.md and the envelope schema agree
+npm test                      # Node tests for packages, schemas, and runtime checks
+npm run check:conformance     # SPEC.md and the envelope schema agree
+npm run test:contracts        # GCUL contract tests (stub ledger; no network)
+npm run check                 # test + conformance + contract tests
 ```
+
+Build and test the node scaffold:
+
+```sh
+cd chain
+go build -o build/hourd ./cmd/evmd
+go test ./...
+```
+
+Single-node devnet (local only):
+
+```sh
+cd chain
+go build -o build/hourd ./cmd/evmd
+PATH=$PWD/build:$PATH ./devnet.sh --no-install -y
+```
+
+Chain-id `hour_9000-1`, EVM chain id 9000, denom `ahbc`; EVM JSON-RPC on `localhost:8545`, CometBFT RPC on `localhost:26657`. See [`chain/README.md`](chain/README.md).
+
+Real-hours CLI:
+
+```sh
+npm run hour-time -- help
+```
+
+CI on every push and pull request runs the Node tests, the conformance check, the GCUL contract tests, a `gofmt` check, the chain build, and chain tests.
 
 ## Decisions
 
 - [ADR-0001](docs/ADR-0001-phase-1-settlement.md) — Base as the Phase 1 settlement network.
 - [ADR-0002](docs/ADR-0002-post-quantum-native-cryptography.md) — post-quantum-native cryptography.
-- [ADR-0004](docs/ADR-0004-solana-consent-base-payments.md) — Solana for consent and
-  attestations, Base for payments (amends ADR-0001). **Superseded by ADR-0005.**
-- [ADR-0005](docs/ADR-0005-cosmos-evm-l1.md) — hOUR Chain as a Cosmos SDK L1 with EVM
-  compatibility (supersedes ADR-0004).
-- [ADR-0003](docs/ADR-0003-event-envelope-boundary.md) — boundary between this
-  envelope and the `witching-hour-platform` envelope, and where Lightning
-  telemetry versus Lightning settlement each belong.
-
-## Phase 0
-
-- Define actors, trust boundaries, identifiers, and the canonical event envelope.
-- Model one real release with contributors, rights, splits, and evidence.
-- Establish post-quantum signature profiles, key rotation, agent permissions, approvals, and settlement receipts.
-- Benchmark PQC transaction size, verification cost, mobile-wallet behavior, and infrastructure impact.
-- Create a cloud-cost baseline and funding application package. See `docs/CLOUD-COST-BASELINE.md`.
+- [ADR-0003](docs/ADR-0003-event-envelope-boundary.md) — boundary between this envelope and the `witching-hour-platform` envelope.
+- [ADR-0004](docs/ADR-0004-solana-consent-base-payments.md) — Solana for consent and attestations, Base for payments. **Superseded by ADR-0005.**
+- [ADR-0005](docs/ADR-0005-cosmos-evm-l1.md) — hOUR Chain as a Cosmos SDK L1 with EVM compatibility.
+- [ADR-0008](docs/ADR-0008-solana-filecoin-ibc.md) — Solana consent restored alongside the Cosmos EVM L1, Filecoin evidence, and Base integrations. ADR-0006 and ADR-0007 are reserved.
+- [ADR-0009](docs/ADR-0009-gcul-settlement-adapter.md) — GCUL settlement adapter (proposed; adapter implemented and tested as described above).
 
 ## Safety and compliance
 
@@ -98,29 +107,24 @@ npm run check:conformance  # SPEC.md and the envelope schema agree
 - Keep user funds non-custodial where practical.
 - Treat administrator, exchanger, money-transmission, securities, sanctions, and music-rights questions as implementation-dependent legal work.
 - No token sale or public mainnet claim is authorized by this repository.
+- Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
-## Planning
+## Funding and planning notes
 
+These documents are owner-reported planning material, not audited financials:
+
+- [FUNDING.md](docs/FUNDING.md)
+- [CLOUD-COST-BASELINE.md](docs/CLOUD-COST-BASELINE.md)
+- [GOOGLE-WEB3-CREDITS.md](docs/GOOGLE-WEB3-CREDITS.md)
+- [LIVE-READINESS.md](docs/LIVE-READINESS.md)
+- [GENIUS Act / PPSI control readiness matrix](docs/GENIUS-PPSI-READINESS-MATRIX.md)
 - [Notion strategy and 12-month plan](https://app.notion.com/p/3d146bde34d981ae9b91ca850b6efcb9)
 - [Proposed architecture in FigJam](https://www.figma.com/board/VMjj9CL9QY5rIaiFyKNggg?architecture=true)
-- [GENIUS Act / PPSI control readiness matrix](docs/GENIUS-PPSI-READINESS-MATRIX.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Proprietary until an explicit licensing decision is recorded.
-
-## Devnet quickstart
-
-Requires Go 1.25.9+ and `jq`.
-
-```sh
-cd chain
-go build -o build/hourd ./cmd/evmd
-PATH=$PWD/build:$PATH ./devnet.sh --no-install -y
-```
-
-Chain-id `hour_9000-1`, EVM chain id 9000, denom `ahbc`; EVM JSON-RPC on `localhost:8545`, CometBFT RPC on `localhost:26657`.
-
-## SocialFi creator community
-
-SocialFi is a first-class product surface for profiles, public updates, collaboration, real creative hours and support intents. See [SocialFi contract and integration boundaries](docs/SOCIALFI.md) and `packages/socialfi/src/index.mjs`. Social activity is distinct from signed rights consent, token rewards and settlement.
+Proprietary until an explicit licensing decision is recorded. This repository currently has no open-source license file. Sibling repositories [`hour-chain-solana`](https://github.com/witchinghourartcollective/hour-chain-solana) and [`hour-chain-filecoin`](https://github.com/witchinghourartcollective/hour-chain-filecoin) publish their own license statements; those do not apply here.

@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test",
     "check:conformance": "python3 specs/check-conformance.py",
-    "check": "npm test && npm run check:conformance",
+    "test:contracts": "python3 contracts/gcul/test_settlement_receipts.py && python3 contracts/gcul/test_settlement_receipts_v2.py",
+    "check": "npm test && npm run check:conformance && npm run test:contracts",
     "hour-time": "node packages/time-contributions/bin/hour-time.mjs"
   },
   "dependencies": {

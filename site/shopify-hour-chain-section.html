@@ -96,7 +96,7 @@
       <div>
         <p class="kicker">Witching Hour Music · hOUR Chain</p>
         <h1>Every credit, <span>signed.</span></h1>
-        <p class="lede">hOUR Chain records who made a work, how its rights and splits change, and whether everyone got paid. Collaborators approve their credits with a passkey on Solana, payments settle on Base, and every record is signed with post-quantum keys.</p>
+        <p class="lede">hOUR Chain records who made a work, how its rights and splits change, and whether everyone got paid. It is a pre-alpha protocol: signed records, a real-hours contribution workflow, and a settlement adapter exist in the repository; nothing is deployed to mainnet.</p>
         <div class="actions">
           <a class="btn" href="https://github.com/witchinghourartcollective/hOUR-Chain">Read the protocol on GitHub</a>
           <a class="textlink" href="https://witchinghourmac.com">Visit the collective →</a>
@@ -105,7 +105,7 @@
       <figure class="sheet" aria-label="Example signed credits record">
         <div class="sheet__head"><span>Rights record</span><span>Example</span></div>
         <p class="sheet__title">Untitled release</p>
-        <p class="sheet__sub">Consent on Solana · payout on Base · split v1</p>
+        <p class="sheet__sub">Example record · split v1 · not a live release</p>
         <ol class="credits">
           <li class="credit"><span class="credit__role">Composition</span><span class="credit__split">50%</span><span class="credit__who">Contributor A</span><span class="credit__sig">ML-DSA-65 · 3f9c…a71e</span></li>
           <li class="credit"><span class="credit__role">Production</span><span class="credit__split">30%</span><span class="credit__who">Contributor B</span><span class="credit__sig">ML-DSA-65 · 8b02…4cd9</span></li>
@@ -122,9 +122,9 @@
       <h2>What's built today</h2>
       <div class="built">
         <div><h3>Post-quantum signing</h3><p>A reference implementation signs and verifies records with ML-DSA-65 and SLH-DSA-SHA2-128s, the NIST post-quantum standards. Unknown or downgraded signature types are rejected.</p></div>
-        <div><h3>Passkey consent on Solana</h3><p>A Solana program verifies a collaborator's Face ID, Touch ID, or security-key approval onchain, with no wallet or seed phrase. Tested end to end; not yet deployed.</p></div>
-        <div><h3>A live ecosystem to serve</h3><p>The Witching Hour web app, a Lightning node with open channels, and an onchain agent running payment workflows on Base.</p></div>
-        <div><h3>Evidence bundles for Filecoin</h3><p>A deterministic manifest and verifier for the files and credits behind a work. Archiving bundles on Filecoin is the next milestone.</p></div>
+        <div><h3>Real creative hours</h3><p>A tested workflow claims session time, records collaborator review, links an agreement, and calculates a payment obligation. Time, rights, and payment stay separate records.</p></div>
+        <div><h3>Settlement adapter</h3><p>A GCUL adapter pays approved instructions at most once per leg and reconciles receipts. Tested offline; a simulated-record pilot ran on a no-value test network. Not live-value settlement.</p></div>
+        <div><h3>Related consent and archive work</h3><p>Passkey consent lives in hour-chain-solana (pre-alpha, not deployed). Filecoin evidence lives in hour-chain-filecoin. Neither is a live hOUR Chain mainnet.</p></div>
       </div>
     </div>
   </section>
@@ -133,11 +133,11 @@
     <div class="wrap section-grid">
       <h2>How a release moves</h2>
       <ol class="flow">
-        <li><div><h3>Register the work</h3><p>Title, recording, release, ISRC, UPC, or ISWC identifiers, and the evidence behind the credits, archived on Filecoin.</p></div></li>
-        <li><div><h3>Agree the splits</h3><p>Each contributor approves their role and percentage with a passkey, recorded on Solana. No crypto wallet needed. Every category has to total exactly 100%.</p></div></li>
+        <li><div><h3>Register the work</h3><p>Title, recording, release, ISRC, UPC, or ISWC identifiers, and the evidence behind the credits.</p></div></li>
+        <li><div><h3>Agree the splits</h3><p>Each contributor approves their role and percentage. Every category has to total exactly 100%.</p></div></li>
         <li><div><h3>Sign the record</h3><p>Each change is a signed, timestamped event that points to its evidence and to the event before it.</p></div></li>
-        <li><div><h3>Settle the payment</h3><p>A signed instruction says who gets paid and how much, in USDC on Base. Nothing moves without explicit approval.</p></div></li>
-        <li><div><h3>Keep the receipt</h3><p>The Base receipt is attested back on Solana next to the approvals, so anyone can check that the payment matched the agreed splits.</p></div></li>
+        <li><div><h3>Settle the payment</h3><p>A signed instruction says who gets paid and how much. Nothing moves without explicit approval.</p></div></li>
+        <li><div><h3>Keep the receipt</h3><p>A settlement receipt links back to the instruction so anyone can check that the payment matched the agreed terms.</p></div></li>
       </ol>
     </div>
   </section>
@@ -149,7 +149,7 @@
         <p>We are running hOUR Chain end to end on one real Witching Hour release first: a music, visual-art, or performance release with its actual contributors.</p>
         <ul class="facts">
           <li>Credits, consent, and splits recorded for every contributor</li>
-          <li>Passkey approvals on Solana devnet, a settlement receipt on Base testnet, and evidence on Filecoin's test network</li>
+          <li>Approvals and a settlement receipt that can be checked against the agreed terms</li>
           <li>A statement each contributor can read</li>
           <li>No live funds move while the pilot is being validated</li>
         </ul>

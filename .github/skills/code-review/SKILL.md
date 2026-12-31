@@ -5,14 +5,16 @@ description: Review changes to this repository. Use for any pull request or diff
 
 # Reviewing hOUR Chain
 
-This is primarily a protocol specification. The only implementation is the PQC
-signing-profile reference in `packages/pqc-profile/`, tested by `npm test`; CI
-runs those tests and the conformance check on every push and pull request. The
-artifacts are `SPEC.md`, `THREAT-MODEL.md`,
+This repository is a pre-alpha protocol with tested reference packages:
+`packages/pqc-profile/`, `packages/time-contributions/`, `packages/gcul-adapter/`,
+`packages/socialfi/`, GCUL contracts in `contracts/gcul/`, and a Cosmos EVM
+devnet scaffold in `chain/`. `npm test` runs the Node tests; CI also runs the
+conformance check, the GCUL contract tests, a `gofmt` check, the chain build,
+and chain tests. The binding documents are `SPEC.md`, `THREAT-MODEL.md`,
 `TRUST-MODEL.md`, the ADRs, `specs/event-envelope.schema.json`, and the cost and
 funding documents. A defect here is a requirement that contradicts another
-requirement, or a number that cannot be evidenced — both of which propagate into
-everything built later.
+requirement, a package README that overclaims deployment, or a number that
+cannot be evidenced — both of which propagate into everything built later.
 
 Run `python3 specs/check-conformance.py` before forming an opinion on any change
 to `SPEC.md` or the schema. Standard library only, no install step. It exits

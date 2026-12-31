@@ -11,8 +11,8 @@ import (
 	"github.com/ethereum/go-ethereum/ethclient"
 	"github.com/stretchr/testify/suite"
 
-	cosmosevmnetwork "github.com/witchinghourartcollective/hour-chain/chain/tests/network"
 	"github.com/cosmos/evm/server/config"
+	cosmosevmnetwork "github.com/witchinghourartcollective/hour-chain/chain/tests/network"
 )
 
 type IntegrationTestSuite struct {

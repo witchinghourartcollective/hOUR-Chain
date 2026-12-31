@@ -27,12 +27,12 @@ import (
 
 	dbm "github.com/cosmos/cosmos-db"
 	"github.com/cosmos/evm/crypto/hd"
-	"github.com/witchinghourartcollective/hour-chain/chain"
-	evmconfig "github.com/witchinghourartcollective/hour-chain/chain/config"
 	"github.com/cosmos/evm/server/config"
 	evmtestutil "github.com/cosmos/evm/testutil"
 	testconstants "github.com/cosmos/evm/testutil/constants"
 	"github.com/cosmos/evm/utils"
+	"github.com/witchinghourartcollective/hour-chain/chain"
+	evmconfig "github.com/witchinghourartcollective/hour-chain/chain/config"
 
 	"cosmossdk.io/log/v2"
 	"cosmossdk.io/math"

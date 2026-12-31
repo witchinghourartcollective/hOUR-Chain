@@ -18,7 +18,7 @@ Google Cloud Universal Ledger (GCUL) is planned as a **settlement adapter** for 
   - Reconciliation marked both legs `RECONCILED`, emitted two schema-valid receipt payloads, and passed the balance check. It reported one finding, `orphan-receipt` for `hst1_test_0001`: the receipt from the hand-run contract v2 test on 2026-11-23, made outside the adapter. That is correct detection of a pre-adapter test receipt.
   - Replaying with the same leg table: approve was a no-op and both submits were refused locally, with no transaction sent.
   - Replaying with a lost (empty) leg table: the adapter resubmitted both legs. Contract v2 rejected each with `Duplicate settlement_id`, and the adapter matched the existing receipts and confirmed them. Balances stayed at 301 / 2147483346, so no double payment occurred even with the adapter's database gone.
-- **Not verified:** mapping from real contribution and agreement records (the time-contribution workflow does not exist yet), scheduled reconciliation, real-value settlement.
+- **Not verified:** a live mapping from independently approved real contribution and agreement records, scheduled reconciliation, real-value settlement. The time-contribution workflow is implemented in [`packages/time-contributions`](../packages/time-contributions/README.md) and tested offline; a solo real-hours runbook is in [REAL-HOURS-PILOT.md](REAL-HOURS-PILOT.md).
 - **Not available yet:** `user-testing` and mainnet need Google approval. Real-value tokens need a Currency Operator.
 
 ## Accounts

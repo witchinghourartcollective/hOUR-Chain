@@ -20,7 +20,7 @@ Google evaluates funding that doesn't qualify for Scale (crowdfunding, friends a
 
 | Requirement | Status | Evidence / action |
 | --- | --- | --- |
-| Business email on the startup's website domain | Live, needs content | Applying as `mirrorz@mirrorizm.com` (Zoho MX). `mirrorizm.com` is a public Shopify site as of 2026-10-02. Its homepage is an artist portfolio, which risks the "personal blogs or content" exclusion, so put the full hOUR Chain content on `/pages/hour-chain` (paste-ready section: `~/mirrorizm/landing/shopify-hour-chain-section.html`) and give that URL as the product link. Unpublish the LED vanity-mirror product. Name the company the same way everywhere: Witching Hour Music (legal entity) |
+| Business email on the startup's website domain | Live, needs content | Applying as `mirrorz@mirrorizm.com` (Zoho MX). `mirrorizm.com` is a public Shopify site as of 2026-10-02. Its homepage is an artist portfolio, which risks the "personal blogs or content" exclusion, so put the full hOUR Chain content on `/pages/hour-chain` (paste-ready section: [`site/shopify-hour-chain-section.html`](../site/shopify-hour-chain-section.html)) and give that URL as the product link. Unpublish the LED vanity-mirror product. Name the company the same way everywhere: Witching Hour Music (legal entity) |
 | 18-character Google Cloud billing account ID | Owner to confirm | The `mirrorz@mirrorizm.com` billing account |
 | No prior Google Cloud credits beyond the free trial (Start) | Ready | Owner confirmed 2026-10-02: only the standard US$300 free-trial credit, which the program excludes from this rule |
 | Founded within the last 24 months (Start) | Ready | Owner confirmed 2026-10-02. Have the formation document on hand in case Google asks |
@@ -36,6 +36,8 @@ Name only components that are running and can be demonstrated on request:
 - Lightning node on a DigitalOcean host, with live channels.
 - WHM onchain agent: automated wallet and payment workflows on Base.
 - hOUR Chain PQC signing profile: ML-DSA-65 and SLH-DSA-SHA2-128s signed event envelopes, a fail-closed suite registry, and tested conformance between the spec and the schema (`packages/pqc-profile/`, `specs/`).
+- Real-hours contribution workflow and `hour-time` CLI (`packages/time-contributions/`), tested offline.
+- GCUL settlement adapter (`packages/gcul-adapter/`), tested offline; simulated-record pilot on no-value integration-testing (2026-11-24).
 
 Don't describe hOUR Chain as a live chain, L1, or mainnet (README status).
 
@@ -79,9 +81,10 @@ cryptographically relevant quantum computer.
 signature suites; a reference ML-DSA-65 / SLH-DSA implementation with
 fail-closed verification; a Solana program that verifies passkey consent
 onchain, with end-to-end tests (`hour-chain-solana`, not yet deployed); an
-evidence-bundle verifier for Filecoin (`hour-chain-filecoin`); and a running
-ecosystem (web app, Lightning node, Base onchain agent) that the protocol
-will serve.
+evidence-bundle verifier for Filecoin (`hour-chain-filecoin`); a real-hours
+contribution workflow and GCUL settlement adapter in this repository, tested
+offline; and a running ecosystem (web app, Lightning node, Base onchain
+agent) that the protocol will serve.
 
 **Business model.** Paid creator pilots for rights setup, provenance,
 split approvals, settlement receipts, and statements; later, protocol services
