@@ -11,12 +11,12 @@ import (
 	cmttypes "github.com/cometbft/cometbft/types"
 
 	dbm "github.com/cosmos/cosmos-db"
-	"github.com/witchinghourartcollective/hour-chain/chain/config"
 	testconstants "github.com/cosmos/evm/testutil/constants"
 	"github.com/cosmos/evm/testutil/integration/evm/network"
 	feemarkettypes "github.com/cosmos/evm/x/feemarket/types"
 	"github.com/cosmos/evm/x/vm/types"
 	ibctesting "github.com/cosmos/ibc-go/v11/testing"
+	"github.com/witchinghourartcollective/hour-chain/chain/config"
 
 	"cosmossdk.io/log/v2"
 	"cosmossdk.io/math"

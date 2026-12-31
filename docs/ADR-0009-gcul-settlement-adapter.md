@@ -1,6 +1,6 @@
 # ADR-0009: GCUL settlement adapter: mapping, idempotency and reconciliation
 
-Status: Proposed (2026-11-23). The adapter remains a design; the v1 receipt and v2 atomic settlement test contracts are implemented as described in [GCUL-INTEGRATION-TESTING.md](GCUL-INTEGRATION-TESTING.md). It does not change the token model or chain architecture: ADR-0005 and ADR-0008 assign canonical settlement state to the Cosmos EVM hOUR Chain, with Base retained for external settlement and bridge integrations.
+Status: Proposed (2026-11-23). The adapter is implemented in [`packages/gcul-adapter`](../packages/gcul-adapter/README.md) and tested offline; a simulated-record pilot ran on integration-testing on 2026-11-24. The v1 receipt and v2 atomic settlement test contracts are implemented as described in [GCUL-INTEGRATION-TESTING.md](GCUL-INTEGRATION-TESTING.md). Real-value settlement is not implemented. This ADR does not change the token model or chain architecture: ADR-0005 and ADR-0008 assign canonical settlement state to the Cosmos EVM hOUR Chain, with Base retained for external settlement and bridge integrations.
 
 ## Context
 

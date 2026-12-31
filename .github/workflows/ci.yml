@@ -23,6 +23,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check:conformance
+      - run: npm run test:contracts
 
   chain:
     runs-on: ubuntu-latest
@@ -35,5 +36,7 @@ jobs:
         with:
           go-version-file: chain/go.mod
           cache-dependency-path: chain/go.sum
+      - name: Check gofmt
+        run: test -z "$(gofmt -l .)"
       - run: go build -o build/hourd ./cmd/evmd
-      - run: go test ./cmd/evmd/...
+      - run: go test ./...

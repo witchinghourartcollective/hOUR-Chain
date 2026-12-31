@@ -1,1 +1,33 @@
+# Dependencies and local installs
 node_modules/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+
+# Local protocol state
+.hour/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+
+# Build and test output
+chain/build/
+coverage/
+*.bin
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo

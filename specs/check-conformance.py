@@ -8,7 +8,8 @@ field to compare. Nothing caught it.
 
 Each check names the SPEC.md sentence it enforces. Run it after touching either
 file. No dependencies beyond the standard library, by design: this repository
-has no build, and a check that needs installing is a check that stops running.
+has no separate schema compiler, and a check that needs installing is a check
+that stops running. Node tests and the chain build are documented in README.md.
 
     python3 specs/check-conformance.py
 """

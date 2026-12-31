@@ -20,10 +20,11 @@ The payee is `fletcher`. The payment goes to GCUL test account `hour_chain_user2
 
 ## 0. Before you start
 
-Merge the open PRs, then update the code:
+Update the code and confirm the tests pass:
 
 ```
 cd ~/hour/hOUR-Chain && git checkout main && git pull
+npm ci
 npm test                     # everything should pass
 ```
 
